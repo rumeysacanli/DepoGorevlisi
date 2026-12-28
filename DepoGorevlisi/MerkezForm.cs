@@ -73,14 +73,19 @@ namespace DepoGorevlisi
             // Oyuncu ve harita oyun formuna gider, puan geri gelir.
             using (var depo = new DepoForm(oyuncuNo, bolum, File.ReadAllLines(BolumYolu(bolum))))
             {
+                depo.BolumBitti += BolumTamamlandi;
                 Hide();
                 depo.ShowDialog();
                 Show();
-                durum.Text = depo.KazanilanPuan > 0
-                    ? "Bölüm " + bolum + " tamamlandı: " + depo.KazanilanPuan + " puan"
-                    : "Bölüm yarıda bırakıldı.";
+                if (depo.KazanilanPuan == 0) durum.Text = "Bölüm yarıda bırakıldı.";
             }
             ListeyiDoldur();
+        }
+
+        // DepoForm'daki delegate tipine uyan metot
+        void BolumTamamlandi(int bolum, int puan)
+        {
+            durum.Text = "Bölüm " + bolum + " tamamlandı: " + puan + " puan";
         }
     }
 }

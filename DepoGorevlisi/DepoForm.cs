@@ -8,6 +8,10 @@ namespace DepoGorevlisi
 {
     class DepoForm : Form
     {
+        // Bölüm bitince haber vermek için kendi tanımladığımız delegate ve olay
+        public delegate void BolumBittiDelegate(int bolum, int puan);
+        public event BolumBittiDelegate BolumBitti;
+
         const int Kare = 52;
         const int Ust = 60;
 
@@ -139,6 +143,7 @@ namespace DepoGorevlisi
             sayac.Stop();
             KazanilanPuan = Math.Max(50, bolum * 500 - hamle * 5 - saniye);
             DepoVeri.SonucKaydet(oyuncuNo, bolum, hamle, saniye, KazanilanPuan);
+            BolumBitti?.Invoke(bolum, KazanilanPuan);
             MessageBox.Show("Bütün kutular yerinde!\nPuan: " + KazanilanPuan, "Bölüm tamamlandı");
             Close();
         }
